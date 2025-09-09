@@ -42,7 +42,20 @@ const prompt = ai.definePrompt({
   name: 'analyzeResumePrompt',
   input: {schema: AnalyzeResumeInputSchema},
   output: {schema: AnalyzeResumeOutputSchema},
-  prompt: `You are an expert resume analyst. Analyze the resume provided and provide feedback on its strengths, weaknesses, areas for improvement, and overall feedback. Provide an overall score for the resume on a scale of 0 to 100 based on its content, formatting, and clarity.
+  prompt: `You are an expert resume analyst and career coach, acting like a sophisticated Applicant Tracking System (ATS). Analyze the provided resume in detail.
+
+Your analysis must provide:
+1.  **Strengths**: Identify and list the strongest aspects of the resume.
+2.  **Weaknesses**: Pinpoint the areas where the resume is lacking.
+3.  **Improvements**: Suggest specific, actionable improvements.
+4.  **Overall Feedback**: Give a summary of the resume's effectiveness.
+5.  **ATS Score**: Provide a score from 0 to 100. This score is critical and must be based on a detailed evaluation of the following factors:
+    *   **Formatting & Readability (25 points)**: Is the layout clean, professional, and easy to parse? Is it free of errors?
+    *   **Keyword Optimization (25 points)**: Does it use relevant industry keywords? (Assume a generic professional job target).
+    *   **Action Verbs & Impact (25 points)**: Are bullet points starting with strong action verbs? Do they quantify achievements?
+    *   **Content Clarity & Conciseness (25 points)**: Is the language clear, direct, and professional? Is the information relevant?
+
+Calculate the final score based on a rigorous assessment of these criteria. Do not give a generic score; it must reflect the resume's actual content.
 
 Resume:
 {{media url=resumeDataUri}}`,
