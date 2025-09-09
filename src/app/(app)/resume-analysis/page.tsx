@@ -13,13 +13,12 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
-import { PieChart, Pie, Cell, Tooltip } from "recharts"
+import { PieChart, Pie, Cell, Label as RechartsLabel } from "recharts"
 
 
 const CHART_CONFIG = {
-  strengthScore: { label: "Strength", color: "hsl(var(--chart-1))" },
-  weaknessScore: { label: "Weakness", color: "hsl(var(--chart-2))" },
-  improvementScore: { label: "Improvement", color: "hsl(var(--chart-3))" },
+  score: { label: "Score", color: "hsl(var(--chart-1))" },
+  remaining: { label: "Remaining", color: "hsl(var(--chart-2))" },
 } satisfies Record<string, { label: string; color: string }>;
 
 
@@ -31,12 +30,10 @@ export default function ResumeAnalysisPage() {
   const [fileName, setFileName] = useState<string>('');
 
 
-   // Dummy data for chart - replace with actual scoring mechanism if implemented
-   const chartData = [
-    { name: "Strength", value: analysisResult ? 60 : 0, fill: CHART_CONFIG.strengthScore.color }, // Example static value
-    { name: "Weakness", value: analysisResult ? 25 : 0, fill: CHART_CONFIG.weaknessScore.color }, // Example static value
-    { name: "Improvement Needed", value: analysisResult ? 15 : 0, fill: CHART_CONFIG.improvementScore.color }, // Example static value
-  ].filter(item => item.value > 0);
+   const chartData = analysisResult ? [
+    { name: "Score", value: analysisResult.score, fill: CHART_CONFIG.score.color },
+    { name: "Remaining", value: 100 - analysisResult.score, fill: CHART_CONFIG.remaining.color },
+  ].filter(item => item.value > 0) : [];
 
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -161,7 +158,14 @@ export default function ResumeAnalysisPage() {
                        nameKey="name"
                        innerRadius={60}
                        strokeWidth={5}
+                       cornerRadius={20}
                      >
+                       <RechartsLabel
+                        value={analysisResult.score}
+                        position="center"
+                        fill="hsl(var(--foreground))"
+                        className="text-3xl font-bold"
+                      />
                        {chartData.map((entry) => (
                          <Cell key={`cell-${entry.name}`} fill={entry.fill} />
                        ))}

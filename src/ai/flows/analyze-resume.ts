@@ -24,10 +24,13 @@ export type AnalyzeResumeInput = z.infer<typeof AnalyzeResumeInputSchema>;
 const AnalyzeResumeOutputSchema = z.object({
   strengths: z.string().describe('Strengths of the resume.'),
   weaknesses: z.string().describe('Weaknesses of the resume.'),
-  improvements: z
-    .string()
-    .describe('Areas for improvement in the resume.'),
+  improvements: z.string().describe('Areas for improvement in the resume.'),
   overallFeedback: z.string().describe('Overall feedback on the resume.'),
+  score: z
+    .number()
+    .describe(
+      'An overall score for the resume on a scale of 0 to 100, where 100 is a perfect resume.'
+    ),
 });
 export type AnalyzeResumeOutput = z.infer<typeof AnalyzeResumeOutputSchema>;
 
@@ -39,7 +42,7 @@ const prompt = ai.definePrompt({
   name: 'analyzeResumePrompt',
   input: {schema: AnalyzeResumeInputSchema},
   output: {schema: AnalyzeResumeOutputSchema},
-  prompt: `You are an expert resume analyst. Analyze the resume provided and provide feedback on its strengths, weaknesses, areas for improvement, and overall feedback.
+  prompt: `You are an expert resume analyst. Analyze the resume provided and provide feedback on its strengths, weaknesses, areas for improvement, and overall feedback. Provide an overall score for the resume on a scale of 0 to 100.
 
 Resume:
 {{media url=resumeDataUri}}`,
@@ -52,7 +55,12 @@ const analyzeResumeFlow = ai.defineFlow(
     outputSchema: AnalyzeResumeOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    try {
+      const {output} = await prompt(input);
+      return output!;
+    } catch (e) {
+      console.error('Error in analyzeResumeFlow:', e);
+      throw e;
+    }
   }
 );
