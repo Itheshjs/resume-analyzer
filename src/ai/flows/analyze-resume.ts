@@ -29,7 +29,7 @@ const AnalyzeResumeOutputSchema = z.object({
   score: z
     .number()
     .describe(
-      'An overall score for the resume on a scale of 0 to 100, where 100 is a perfect resume.'
+      'An overall score for the resume on a scale of 0 to 100, where 100 is a perfect resume. This score should be based on the quality of the resume content, structure, and presentation.'
     ),
 });
 export type AnalyzeResumeOutput = z.infer<typeof AnalyzeResumeOutputSchema>;
@@ -42,10 +42,13 @@ const prompt = ai.definePrompt({
   name: 'analyzeResumePrompt',
   input: {schema: AnalyzeResumeInputSchema},
   output: {schema: AnalyzeResumeOutputSchema},
-  prompt: `You are an expert resume analyst. Analyze the resume provided and provide feedback on its strengths, weaknesses, areas for improvement, and overall feedback. Provide an overall score for the resume on a scale of 0 to 100.
+  prompt: `You are an expert resume analyst. Analyze the resume provided and provide feedback on its strengths, weaknesses, areas for improvement, and overall feedback. Provide an overall score for the resume on a scale of 0 to 100 based on its content, formatting, and clarity.
 
 Resume:
 {{media url=resumeDataUri}}`,
+  config: {
+    temperature: 0.2,
+  },
 });
 
 const analyzeResumeFlow = ai.defineFlow(
