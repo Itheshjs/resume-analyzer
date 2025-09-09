@@ -47,7 +47,7 @@ const prompt = ai.definePrompt({
 Resume:
 {{media url=resumeDataUri}}`,
   config: {
-    temperature: 0.2,
+    temperature: 0.0,
   },
 });
 
