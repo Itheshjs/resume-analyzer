@@ -94,8 +94,11 @@ export default function ResumeAnalysisPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-bold tracking-tight">Resume Analysis</h1>
+    <div className="container mx-auto max-w-4xl space-y-6 py-8">
+      <div className="text-center">
+         <h1 className="text-4xl font-bold tracking-tight">AI Resume Analyzer</h1>
+         <p className="text-muted-foreground mt-2">Get instant feedback on your resume to land your next job.</p>
+      </div>
       <Card>
         <CardHeader>
           <CardTitle>Upload Your Resume</CardTitle>
@@ -129,6 +132,17 @@ export default function ResumeAnalysisPage() {
         </CardFooter>
       </Card>
 
+      {isLoading && (
+          <Card>
+              <CardContent className="flex flex-col items-center justify-center p-10 space-y-4">
+                  <Loader2 className="h-12 w-12 animate-spin text-primary" />
+                  <p className="text-muted-foreground">Analyzing your resume...</p>
+                  <p className="text-sm text-center">This may take a moment. The AI is reviewing your document in detail.</p>
+              </CardContent>
+          </Card>
+      )}
+
+
       {analysisResult && (
         <Card>
           <CardHeader>
@@ -161,7 +175,7 @@ export default function ResumeAnalysisPage() {
                        cornerRadius={20}
                      >
                        <RechartsLabel
-                        value={analysisResult.score}
+                        value={`${analysisResult.score}/100`}
                         position="center"
                         fill="hsl(var(--foreground))"
                         className="text-3xl font-bold"
